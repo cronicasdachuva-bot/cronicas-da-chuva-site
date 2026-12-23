@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crônicas da Chuva — Você foi chamado</title>
+<meta name="description" content="Crônicas da Chuva — um universo de lendas, mistérios e ancestralidade. O Prisioneiro de Danbandan, em breve.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #080c0b;
+    color: #f2ead8;
+    font-family: Georgia, 'Times New Roman', serif;
+    text-align: center;
+  }
+  .capa { position: relative; }
+  .capa img {
+    width: 100%;
+    max-height: 88vh;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+  .capa .veu {
+    position: absolute; inset: auto 0 0 0;
+    padding: 120px 24px 28px;
+    background: linear-gradient(transparent, rgba(5,8,7,.97));
+  }
+  .selo { letter-spacing: .35em; font-size: 12px; color: #c9a45c; text-transform: uppercase; }
+  h1 { font-size: clamp(34px, 8vw, 56px); line-height: 1.1; margin-top: 12px; font-weight: normal; }
+  main { max-width: 640px; margin: 0 auto; padding: 36px 28px 56px; font-size: 18px; line-height: 1.7; }
+  main p + p { margin-top: 22px; }
+  .suave { color: #d8cdb4; }
+  .botoes { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  button, a.botao {
+    font-family: inherit; font-size: 15px; letter-spacing: .12em; text-transform: uppercase;
+    color: #f2ead8; background: transparent; border: 1px solid #c9a45c;
+    padding: 14px 34px; border-radius: 999px; cursor: pointer; text-decoration: none;
+    transition: background .25s ease, color .25s ease;
+  }
+  button:hover, a.botao:hover, button.tocando { background: #c9a45c; color: #14100a; }
+  footer { padding: 0 24px 44px; font-size: 14px; color: #a99f88; font-style: italic; line-height: 1.7; }
+</style>
+</head>
+<body>
+  <header class="capa">
+    <img id="capa" alt="Um cavaleiro de manto vermelho e máscara de serpente, parado numa floresta sob a chuva.">
+    <div class="veu">
+      <div class="selo">Crônicas da Chuva</div>
+      <h1>Você foi chamado.</h1>
+    </div>
+  </header>
+  <main>
+    <p>A chuva já começou a cair sobre Danbandan.<br>
+    Em algum lugar, uma festa se prepara —<br>
+    e a hora setenta se aproxima.</p>
+    <p class="suave">Rashan, Zoharit, Adah e Tatto já estão a caminho.<br>
+    E você, vai ficar de fora?</p>
+    <div class="botoes">
+      <button id="musica" type="button">♪ Ouvir a chuva</button>
+      <a class="botao" href="https://www.instagram.com/cronicasdachuva" target="_blank" rel="noopener">Entrar na história</a>
+    </div>
+    <audio id="tema" preload="none" loop></audio>
+  </main>
+  <footer>
+    Um universo de lendas, mistérios e ancestralidade.<br>
+    <em>O Prisioneiro de Danbandan</em>, em breve.
+  </footer>
+<script>
+  async function carregarArquivo(caminho, tipo) {
+    const resposta = await fetch(caminho);
+    const texto = (await resposta.text()).trim();
+    const binario = atob(texto);
+    const bytes = new Uint8Array(binario.length);
+    for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: tipo }));
+  }
+  carregarArquivo('imagens/cavaleiro-floresta.b64.txt', 'image/jpeg')
+    .then(url => { document.getElementById('capa').src = url; })
+    .catch(() => {});
+  const botao = document.getElementById('musica');
+  const tema = document.getElementById('tema');
+  let temaCarregado = false;
+  botao.addEventListener('click', async () => {
+    if (!tema.paused) {
+      tema.pause(); botao.textContent = '♪ Ouvir a chuva'; botao.classList.remove('tocando');
+      return;
+    }
+    try {
+      if (!temaCarregado) {
+        botao.textContent = '♪ Chamando a chuva…';
+        tema.src = await carregarArquivo('musica/cronicas-da-chuva.b64.txt', 'audio/mpeg');
+        temaCarregado = true;
+      }
+      await tema.play();
+      botao.textContent = '❚❚ Pausar a chuva'; botao.classList.add('tocando');
+    } catch (e) {
+      botao.textContent = '♪ Ouvir a chuva'; botao.classList.remove('tocando');
+    }
+  });
+</script>
+</body>
+</html>
