@@ -51,10 +51,10 @@
   .suave { color: #d8cdb4; }
   .botoes { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
   /* Tela 3 — dentro */
-  #tela-dentro { padding: 10svh 24px 8svh; background: radial-gradient(ellipse at 50% 20%, #20241f 0%, #080c0b 72%); }
-  #tela-dentro .frase { font-size: clamp(26px, 6vw, 40px); line-height: 1.35; max-width: 680px; margin: 26px auto 0; }
-  #tela-dentro .quem { margin-top: 26px; color: #c9a45c; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; line-height: 1.9; }
-  #tela-dentro .corpo { padding-bottom: 10px; }
+  #tela-dentro, #tela-mesa { padding: 10svh 24px 8svh; background: radial-gradient(ellipse at 50% 20%, #20241f 0%, #080c0b 72%); }
+  #tela-dentro .frase, #tela-mesa .frase { font-size: clamp(26px, 6vw, 40px); line-height: 1.35; max-width: 680px; margin: 26px auto 0; }
+  #tela-dentro .quem, #tela-mesa .quem { margin-top: 26px; color: #c9a45c; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; line-height: 1.9; }
+  #tela-dentro .corpo, #tela-mesa .corpo { padding-bottom: 10px; }
   footer { padding: 26px 24px 44px; font-size: 14px; color: #a99f88; font-style: italic; line-height: 1.7; }
 </style>
 </head>
@@ -105,8 +105,22 @@
     <main class="corpo">
       <p class="suave">Você está preparado para a festa do último dia do ano?<br>Ainda há um lugar guardado para ti.</p>
       <div class="botoes">
-        <a class="botao" href="https://www.instagram.com/cronicasdachuva" target="_blank" rel="noopener">Entrar na história</a>
+        <button id="seguir-mesa" type="button">Seguir para a mesa</button>
         <button id="ouvir-adah" type="button">♪ Ouvir Adah de novo</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- Tela 4: à mesa com Metusalém -->
+  <section class="tela" id="tela-mesa">
+    <div class="selo">Senta-te, viajante</div>
+    <p class="frase">“Este mundo não será revelado de uma vez.<br>Ele se mostrará apenas por símbolos,<br>por números e por reflexões.”</p>
+    <div class="quem">Metusalém</div>
+    <main class="corpo">
+      <p class="suave">Um mundo inteiro a ser explorado.<br>Quem tiver olhos, que veja.<br>Quem tiver paciência, que fique.</p>
+      <div class="botoes">
+        <a class="botao" href="https://www.instagram.com/cronicasdachuva" target="_blank" rel="noopener">Entrar na história</a>
+        <button id="ouvir-metusalem" type="button">♪ Ouvir Metusalém de novo</button>
       </div>
     </main>
     <footer>
@@ -117,6 +131,7 @@
 
   <audio id="tema" preload="none" loop></audio>
   <audio id="voz" preload="none"></audio>
+  <audio id="voz-metusalem" preload="none"></audio>
 
 <script>
   async function carregarArquivo(caminho, tipo) {
@@ -134,8 +149,9 @@
   }
   const tema = document.getElementById('tema');
   const voz = document.getElementById('voz');
+  const vozMetusalem = document.getElementById('voz-metusalem');
   const botaoMusica = document.getElementById('musica');
-  let temaPronto = null, vozPronta = null;
+  let temaPronto = null, vozPronta = null, vozMetusalemPronta = null;
 
   function prepararTema() {
     if (!temaPronto) temaPronto = carregarArquivo('musica/cronicas-da-chuva.b64.txt', 'audio/mpeg')
@@ -147,13 +163,18 @@
       .then(url => { voz.src = url; });
     return vozPronta;
   }
+  function prepararVozMetusalem() {
+    if (!vozMetusalemPronta) vozMetusalemPronta = carregarArquivo('voz/metusalem.b64.txt', 'audio/mpeg')
+      .then(url => { vozMetusalem.src = url; });
+    return vozMetusalemPronta;
+  }
   carregarArquivo('imagens/cavaleiro-floresta.b64.txt', 'image/jpeg')
     .then(url => { document.getElementById('capa').src = url; })
     .catch(() => {});
 
   document.getElementById('aceitar').addEventListener('click', async () => {
     mostrar('tela-travessia');
-    prepararVoz();
+    prepararVoz(); prepararVozMetusalem();
     try {
       await prepararTema();
       tema.volume = 0.85;
@@ -179,12 +200,27 @@
     } catch (e) {}
   }
   voz.addEventListener('ended', () => { if (!tema.paused) tema.volume = 0.6; });
+  vozMetusalem.addEventListener('ended', () => { if (!tema.paused) tema.volume = 0.6; });
+  async function tocarMetusalem() {
+    try {
+      await prepararVozMetusalem();
+      if (!tema.paused) tema.volume = 0.22;
+      vozMetusalem.currentTime = 0;
+      await vozMetusalem.play();
+    } catch (e) {}
+  }
 
   document.getElementById('atravessar').addEventListener('click', () => {
     mostrar('tela-dentro');
     tocarVoz();
   });
   document.getElementById('ouvir-adah').addEventListener('click', tocarVoz);
+  document.getElementById('seguir-mesa').addEventListener('click', () => {
+    voz.pause();
+    mostrar('tela-mesa');
+    tocarMetusalem();
+  });
+  document.getElementById('ouvir-metusalem').addEventListener('click', tocarMetusalem);
 </script>
 </body>
 </html>
