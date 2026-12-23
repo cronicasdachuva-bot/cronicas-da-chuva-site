@@ -44,20 +44,20 @@
 </head>
 <body>
   <header class="capa">
-    <img id="capa" alt="Um cavaleiro de manto vermelho e máscara de serpente, parado numa floresta sob a chuva.">
+    <img id="capa" alt="Um cavaleiro de manto vermelho e máscara de serpente, parado numa floresta de névoa.">
     <div class="veu">
       <div class="selo">Crônicas da Chuva</div>
       <h1>Você foi chamado.</h1>
     </div>
   </header>
   <main>
-    <p>A chuva já começou a cair sobre Danbandan.<br>
+    <p>O chamado já ecoa por Danbandan.<br>
     Em algum lugar, uma festa se prepara —<br>
     e a hora setenta se aproxima.</p>
     <p class="suave">Rashan, Zoharit, Adah e Tatto já estão a caminho.<br>
     E você, vai ficar de fora?</p>
     <div class="botoes">
-      <button id="musica" type="button">♪ Ouvir a chuva</button>
+      <button id="musica" type="button">♪ Ouvir o tema</button>
       <a class="botao" href="https://www.instagram.com/cronicasdachuva" target="_blank" rel="noopener">Entrar na história</a>
     </div>
     <audio id="tema" preload="none" loop></audio>
@@ -83,19 +83,19 @@
   let temaCarregado = false;
   botao.addEventListener('click', async () => {
     if (!tema.paused) {
-      tema.pause(); botao.textContent = '♪ Ouvir a chuva'; botao.classList.remove('tocando');
+      tema.pause(); botao.textContent = '♪ Ouvir o tema'; botao.classList.remove('tocando');
       return;
     }
     try {
       if (!temaCarregado) {
-        botao.textContent = '♪ Chamando a chuva…';
+        botao.textContent = '♪ Chamando o tema…';
         tema.src = await carregarArquivo('musica/cronicas-da-chuva.b64.txt', 'audio/mpeg');
         temaCarregado = true;
       }
       await tema.play();
-      botao.textContent = '❚❚ Pausar a chuva'; botao.classList.add('tocando');
+      botao.textContent = '❚❚ Pausar o tema'; botao.classList.add('tocando');
     } catch (e) {
-      botao.textContent = '♪ Ouvir a chuva'; botao.classList.remove('tocando');
+      botao.textContent = '♪ Ouvir o tema'; botao.classList.remove('tocando');
     }
   });
 </script>
