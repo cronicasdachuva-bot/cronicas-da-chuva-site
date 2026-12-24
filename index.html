@@ -9,7 +9,7 @@
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
   body { font-family: Georgia, 'Times New Roman', serif; background: #0b0e0a; color: #faf3e2; overflow: hidden; }
-  .tela { position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100vw, calc(100svh * 0.5625), 560px); container-type: inline-size; box-shadow: 0 0 80px rgba(0,0,0,.8); display: none; flex-direction: column; align-items: center; text-align: center; padding: max(28px, env(safe-area-inset-top)) 26px max(30px, env(safe-area-inset-bottom)); background-size: cover; background-position: center; }
+  .tela { overflow: hidden; position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100vw, calc(100svh * 0.5625), 560px); container-type: inline-size; box-shadow: 0 0 80px rgba(0,0,0,.8); display: none; flex-direction: column; align-items: center; text-align: center; padding: max(28px, env(safe-area-inset-top)) 26px max(30px, env(safe-area-inset-bottom)); background-size: cover; background-position: center; }
   .tela.ativa { display: flex; animation: surgir 1.1s ease both; }
   @keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
   .marca { letter-spacing: .38em; text-transform: uppercase; font-size: 13px; color: #e8c87a; text-shadow: 0 2px 14px #000; }
@@ -17,7 +17,7 @@
   .regua::after { content: ""; position: absolute; left: 50%; top: -4px; width: 8px; height: 8px; background: #e8c87a; transform: translateX(-50%) rotate(45deg); }
   h1, h2 { font-weight: normal; text-shadow: 0 3px 24px rgba(0,0,0,.9); }
   h1 { font-size: clamp(28px, 10cqw, 56px); }
-  h2 { font-size: clamp(22px, 6.8cqw, 38px); line-height: 1.25; max-width: 92cqw; }
+  h2 { font-size: clamp(20px, 5.4cqw, 32px); line-height: 1.25; max-width: 92cqw; }
   p { font-size: clamp(14px, 4.1cqw, 19px); line-height: 1.55; max-width: 560px; text-shadow: 0 2px 16px rgba(0,0,0,.95); }
   .ouro { color: #e8c87a; }
   .assinatura { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #e8c87a; line-height: 1.9; }
@@ -30,12 +30,13 @@
   .som { position: absolute; top: max(20px, env(safe-area-inset-top)); right: 20px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(232,200,122,.85); background: rgba(8,10,8,.55); color: #fae2aa; font-size: 17px; z-index: 3; }
   #tela1 { background-image: linear-gradient(rgba(5,8,6,.10), rgba(5,8,6,.28) 52%, rgba(5,8,6,.88)); }
   #tela2 { background: #0b0e0a; padding-left: 0; padding-right: 0; }
-  #tela2 .foto { width: 100%; height: 52svh; object-fit: cover; object-position: center 28%; }
+  #tela2 .foto { width: 100%; height: 36svh; object-fit: cover; object-position: center 28%; }
   #tela2 .conteudo { padding: 8px 26px 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
   #tela2 h2 { margin-top: 6px; }
   #tela3 { background-image: linear-gradient(rgba(5,8,6,.05) 40%, rgba(5,8,6,.94) 78%); justify-content: flex-end; gap: 10px; }
   #tela4 { background-image: linear-gradient(rgba(5,8,6,.05) 42%, rgba(5,8,6,.95) 80%); justify-content: flex-end; gap: 10px; }
   #tela5 { background-image: linear-gradient(rgba(5,8,6,.30), rgba(5,8,6,.90) 78%); justify-content: flex-end; gap: 16px; }
+  #tela3 h2, #tela4 h2 { background: rgba(5,8,6,.55); border-radius: 18px; padding: 14px 18px; backdrop-filter: blur(2px); }
   .lugares { display: flex; gap: 16px; margin: 8px 0 2px; }
   .lugar { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(232,200,122,.8); }
   .lugar.teu { background: #7a1220; color: #fae2aa; display: grid; place-items: center; font-size: 17px; }
