@@ -123,6 +123,7 @@
   }
   function tocar(n) { const a = audios[n]; a.volume = 1; a.play().catch(() => {}); }
   function ir(n) {
+    pararVoz();
     fadeOut(audios[atual], 1100);
     document.getElementById('tela' + atual).classList.remove('ativa');
     atual = n;
@@ -131,10 +132,13 @@
     if (n === 3) setTimeout(() => falar(window.vozAdah, 3), 700);
     if (n === 4) setTimeout(() => falar(window.vozMakin, 4), 700);
   }
+  let vozAtual = null;
+  function pararVoz() { if (vozAtual) { vozAtual.pause(); vozAtual.currentTime = 0; vozAtual = null; } }
   function falar(voz, tela) {
     if (!voz) return;
+    pararVoz();
     const musica = audios[tela]; const v0 = musica.volume; musica.volume = 0.25;
-    const v = new Audio(voz); v.onended = () => { musica.volume = v0; };
+    const v = new Audio(voz); vozAtual = v; v.onended = () => { musica.volume = v0; if (vozAtual === v) vozAtual = null; };
     v.play().catch(() => { musica.volume = v0; });
   }
   document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(Number(b.dataset.ir)));
