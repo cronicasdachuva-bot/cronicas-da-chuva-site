@@ -169,7 +169,7 @@
     const faixas = ['copper-chamado','cronicas-caminho','copper-adah','danbandan-makin','andorinha-mesa'];
     faixas.forEach(async (f, i) => { audios[i+1].src = await carregarB64('assets/' + f + '.b64.txt', 'audio/mpeg'); });
     window.vozAdah = await carregarB64('voz/adah-boas-vindas.b64.txt?v=20261224b', 'audio/mpeg');
-    window.vozMakin = await carregarB64('voz/metusalem.b64.txt', 'audio/mpeg');
+    window.vozMakin = await carregarB64('voz/makin-novo.b64.txt', 'audio/mpeg');
   })();
   document.getElementById('ouvirAdah').onclick = () => falar(window.vozAdah, 3);
   document.getElementById('ouvirMakin').onclick = () => falar(window.vozMakin, 4);
