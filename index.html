@@ -30,7 +30,7 @@
   .som { position: absolute; top: max(20px, env(safe-area-inset-top)); right: 20px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(232,200,122,.85); background: rgba(8,10,8,.55); color: #fae2aa; font-size: 17px; z-index: 3; }
   #tela1 { background-image: linear-gradient(rgba(5,8,6,.10), rgba(5,8,6,.28) 52%, rgba(5,8,6,.88)); }
   #tela2 { background: #0b0e0a; padding-left: 0; padding-right: 0; }
-  #tela2 .foto { width: 100%; height: 46svh; object-fit: cover; object-position: center 68%; }
+  #tela2 .foto { width: 100%; height: 38svh; object-fit: cover; object-position: center 68%; }
   #tela2 .conteudo { padding: 8px 26px 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
   #tela2 h2 { margin-top: 6px; }
   #tela3 { background-image: linear-gradient(rgba(5,8,6,.05) 40%, rgba(5,8,6,.94) 78%); justify-content: flex-end; gap: 10px; }
@@ -67,6 +67,11 @@
       <button class="botao" data-ir="3">Atravessar</button>
       <button class="botao" data-som="2">❚❚&nbsp; Pausar o tema</button>
     </div>
+    <form id="contatoForm" style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <input id="contatoCampo" type="text" required placeholder="Telefone ou e-mail" autocomplete="email" style="flex:1;min-width:200px;max-width:320px;padding:13px 16px;border-radius:999px;border:1px solid rgba(216,178,106,.65);background:rgba(0,0,0,.45);color:#faf3e2;font-family:Georgia,serif;font-size:15px;text-align:center">
+      <button class="botao" type="submit" style="width:auto;padding:13px 22px">Guardar meu contato</button>
+    </form>
+    <p id="contatoMsg" class="ouro" style="min-height:20px"></p>
   </div>
 </section>
 
@@ -186,6 +191,16 @@
     window.vozMakin = await carregarB64('voz/makin-fala2.b64.txt?v=20261227', 'audio/mpeg');
     window.vozProemio = await carregarB64('voz/adah-proemio.b64.txt?v=20261227', 'audio/mpeg');
   })();
+  document.getElementById('contatoForm').onsubmit = async e => {
+    e.preventDefault();
+    const v = document.getElementById('contatoCampo').value.trim();
+    if (!v) return;
+    const dados = new URLSearchParams(); dados.append('entry.1610659741', v);
+    try { await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdinzq5tFrWbH2vl7OJhQ5aNr7AtSuHD_I-mx6PQLidX-y3vA/formResponse', { method:'POST', mode:'no-cors', body:dados });
+      document.getElementById('contatoMsg').textContent = 'Guardado, viajante. Pela hora setenta, você será avisado.';
+      document.getElementById('contatoCampo').value='';
+    } catch { document.getElementById('contatoMsg').textContent = 'Não consegui guardar agora. Tente de novo.'; }
+  };
   document.getElementById('ouvirAdah').onclick = () => falar(window.vozAdah, 3);
   document.getElementById('ouvirMakin').onclick = () => falar(window.vozMakin, 4);
   document.getElementById('ouvirProemio').onclick = () => falar(window.vozProemio, 6);
