@@ -184,7 +184,7 @@
     document.getElementById('tela6').style.backgroundImage = grad(.30,.92) + `url(${capa})`;
     document.getElementById('fotoGuarda').src = guarda;
     const faixas = ['copper-chamado','cronicas-caminho','copper-adah','danbandan-makin','andorinha-mesa','copper-adah'];
-    faixas.forEach(async (f, i) => { audios[i+1].src = await carregarB64('assets/' + f + '.b64.txt', 'audio/mpeg'); });
+    faixas.forEach(async (f, i) => { audios[i+1].src = await carregarB64('assets/' + f + '.b64.txt' + (i===1 ? '?v=20261227juramento' : ''), 'audio/mpeg'); });
     window.vozAdah = await carregarB64('voz/adah-fala1.b64.txt?v=20261227', 'audio/mpeg');
     window.vozMakin = await carregarB64('voz/makin-fala2.b64.txt?v=20261227', 'audio/mpeg');
     window.vozProemio = await carregarB64('voz/adah-proemio.b64.txt?v=20261227', 'audio/mpeg');
