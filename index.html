@@ -30,7 +30,7 @@
   .som { position: absolute; top: max(20px, env(safe-area-inset-top)); right: 20px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(232,200,122,.85); background: rgba(8,10,8,.55); color: #fae2aa; font-size: 17px; z-index: 3; }
   #tela1 { background-image: linear-gradient(rgba(5,8,6,.10), rgba(5,8,6,.28) 52%, rgba(5,8,6,.88)); }
   #tela2 { background: #0b0e0a; padding-left: 0; padding-right: 0; }
-  #tela2 .foto { width: 100%; height: 38svh; object-fit: cover; object-position: center 68%; }
+  #tela2 .foto { width: 100%; height: 30svh; object-fit: cover; object-position: center 68%; }
   #tela2 .conteudo { padding: 8px 26px 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
   #tela2 h2 { margin-top: 6px; }
   #tela3 { background-image: linear-gradient(rgba(5,8,6,.05) 40%, rgba(5,8,6,.94) 78%); justify-content: flex-end; gap: 10px; }
@@ -42,6 +42,7 @@
   .lugar { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(232,200,122,.8); }
   .lugar.teu { background: #7a1220; color: #fae2aa; display: grid; place-items: center; font-size: 17px; }
   .mesa { width: min(520px, 88vw); height: 12px; border-radius: 6px; background: linear-gradient(#8a6a3f, #5d4526); box-shadow: 0 18px 40px rgba(0,0,0,.6); }
+#tela2 .conteudo{padding-top:10px} #tela2 h2{font-size:26px;margin:4px 0} #tela2 p{font-size:15px;line-height:1.35;margin:4px 0} #tela2 .botao{padding:11px 18px;font-size:14px} #tela2 .pilha{gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -62,7 +63,7 @@
   <div class="conteudo">
     <div class="marca">Crônicas da Chuva</div>
     <h2>O caminho está aberto.</h2>
-    <p>A névoa guarda a estrada, e ninguém atravessa sozinho.<br>Do outro lado, alguém já espera por ti.</p>
+    <p>A névoa guarda a estrada.<br>Ninguém atravessa sozinho.</p>
     <div class="pilha">
       <button class="botao" data-ir="3">Atravessar</button>
       <button class="botao" data-som="2">❚❚&nbsp; Pausar o tema</button>
