@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crônicas da Chuva — Você foi chamado</title>
-<meta name="description" content="O chamado já ecoa por Danbandan.">
+<meta name="description" content="O chamado já ecoa por Danbantun.">
 <style>
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
@@ -35,6 +35,7 @@
   #tela2 h2 { margin-top: 6px; }
   #tela3 { background-image: linear-gradient(rgba(5,8,6,.05) 40%, rgba(5,8,6,.94) 78%); justify-content: flex-end; gap: 10px; }
   #tela4 { background-image: linear-gradient(rgba(5,8,6,.05) 42%, rgba(5,8,6,.95) 80%); justify-content: flex-end; gap: 10px; }
+  #tela6 { background-image: linear-gradient(rgba(5,8,6,.30), rgba(5,8,6,.92) 78%); justify-content: flex-end; gap: 14px; }
   #tela5 { background-image: linear-gradient(rgba(5,8,6,.30), rgba(5,8,6,.90) 78%); justify-content: flex-end; gap: 16px; }
   #tela3 h2, #tela4 h2 { background: rgba(5,8,6,.55); border-radius: 18px; padding: 14px 18px; backdrop-filter: blur(2px); }
   .lugares { display: flex; gap: 16px; margin: 8px 0 2px; }
@@ -50,7 +51,7 @@
   <div class="marca">Crônicas da Chuva</div><div class="regua"></div>
   <div class="espaco"></div>
   <h1>Você foi chamado.</h1>
-  <p>O chamado já ecoa por Danbandan.<br>
+  <p>O chamado já ecoa por Danbantun.<br>
   Em algum lugar, uma festa se prepara:<br>
   a do último dia do ano, dia vinte e oito<br>
   do Mês do Mundo, no calendário da árvore.</p>
@@ -74,20 +75,33 @@
 
 <section class="tela" id="tela3">
   <button class="som" data-som="3" aria-label="Pausar ou retomar a música">❚❚</button>
-  <div class="assinatura">Bem-vindo, viajante</div>
-  <h2>“Aqui, cada história é contada no seu tempo. Nem antes. Nem depois.”</h2>
-  <div class="assinatura">Adah<br>Princesa do Reino de Alahá · Neta de Makin</div>
+  <div class="assinatura">Bem-vindo e bem-vinda, viajantes</div>
+  <h2>“Pela hora setenta. Vai ficar até o dia vinte e oito do Mês do Mundo?”</h2>
+  <div class="assinatura">Adah<br>Princesa do Reino de Alahah · Neta de Makin</div>
   <div class="pilha">
-    <button class="botao" data-ir="4">Seguir para a mesa</button>
+    <button class="botao" data-ir="4">Seguir para Makin</button>
     <button class="botao" id="ouvirAdah">Ouvir Adah de novo</button>
   </div>
 </section>
 
 <section class="tela" id="tela4">
   <button class="som" data-som="4" aria-label="Pausar ou retomar a música">❚❚</button>
-  <h2>“Este mundo não será revelado de uma vez. Ele se mostrará apenas por símbolos, por números e por reflexões.”</h2>
+  <h2>“Disponível um proêmio está. Antes da história, o canto que abre o caminho, ele é.”</h2>
   <div class="assinatura">Makin<br>O Homem da Lança</div>
-  <div class="pilha"><button class="botao vermelho" data-ir="5">Entrar na história</button><button class="botao" id="ouvirMakin">Ouvir Makin de novo</button></div>
+  <div class="pilha"><button class="botao vermelho" data-ir="6">Avançar para o proêmio</button><button class="botao" id="ouvirMakin">Ouvir Makin de novo</button></div>
+</section>
+
+<section class="tela" id="tela6">
+  <button class="som" data-som="6" aria-label="Pausar ou retomar a música">❚❚</button>
+  <div class="marca">Crônicas da Chuva</div><div class="regua"></div>
+  <div class="espaco"></div>
+  <h2>Proêmio</h2>
+  <p>Danbantun, Vale do Sol e Abbatun.<br>Adah recita o canto que abre o caminho.</p>
+  <div class="assinatura">O Prisioneiro de Danbantun<br>Uma história de Ton Script</div>
+  <div class="pilha">
+    <button class="botao vermelho" data-ir="5">Entrar na história</button>
+    <button class="botao" id="ouvirProemio">Ouvir o proêmio de novo</button>
+  </div>
 </section>
 
 <section class="tela" id="tela5">
@@ -108,10 +122,11 @@
 <audio id="audio3" loop preload="none"></audio>
 <audio id="audio4" loop preload="none"></audio>
 <audio id="audio5" loop preload="none"></audio>
+<audio id="audio6" loop preload="none"></audio>
 
 <script>
   const audios = {};
-  for (let i = 1; i <= 5; i++) audios[i] = document.getElementById('audio' + i);
+  for (let i = 1; i <= 6; i++) audios[i] = document.getElementById('audio' + i);
   let atual = 1;
   function fadeOut(a, ms) {
     if (!a || a.paused) return;
@@ -131,6 +146,7 @@
     if (n > 1) tocar(n);
     if (n === 3) vozTimer = setTimeout(() => falar(window.vozAdah, 3), 700);
     if (n === 4) vozTimer = setTimeout(() => falar(window.vozMakin, 4), 700);
+    if (n === 6) vozTimer = setTimeout(() => falar(window.vozProemio, 6), 700);
   }
   let vozAtual = null, vozTimer = null;
   function pararVoz() { if (vozTimer) { clearTimeout(vozTimer); vozTimer = null; } if (vozAtual) { vozAtual.pause(); vozAtual.currentTime = 0; vozAtual = null; } }
@@ -165,14 +181,17 @@
     document.getElementById('tela3').style.backgroundImage = grad(.05,.94) + `url(${adah})`;
     document.getElementById('tela4').style.backgroundImage = grad(.05,.95) + `url(${makin})`;
     document.getElementById('tela5').style.backgroundImage = grad(.30,.90) + `url(${capa})`;
+    document.getElementById('tela6').style.backgroundImage = grad(.30,.92) + `url(${capa})`;
     document.getElementById('fotoGuarda').src = guarda;
-    const faixas = ['copper-chamado','cronicas-caminho','copper-adah','danbandan-makin','andorinha-mesa'];
+    const faixas = ['copper-chamado','cronicas-caminho','copper-adah','danbandan-makin','andorinha-mesa','copper-adah'];
     faixas.forEach(async (f, i) => { audios[i+1].src = await carregarB64('assets/' + f + '.b64.txt', 'audio/mpeg'); });
-    window.vozAdah = await carregarB64('voz/adah-boas-vindas.b64.txt?v=20261224b', 'audio/mpeg');
-    window.vozMakin = await carregarB64('voz/makin-novo.b64.txt', 'audio/mpeg');
+    window.vozAdah = await carregarB64('voz/adah-fala1.b64.txt?v=20261227', 'audio/mpeg');
+    window.vozMakin = await carregarB64('voz/makin-fala2.b64.txt?v=20261227', 'audio/mpeg');
+    window.vozProemio = await carregarB64('voz/adah-proemio.b64.txt?v=20261227', 'audio/mpeg');
   })();
   document.getElementById('ouvirAdah').onclick = () => falar(window.vozAdah, 3);
   document.getElementById('ouvirMakin').onclick = () => falar(window.vozMakin, 4);
+  document.getElementById('ouvirProemio').onclick = () => falar(window.vozProemio, 6);
 </script>
 </body>
 </html>
