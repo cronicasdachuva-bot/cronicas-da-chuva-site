@@ -175,8 +175,8 @@
     document.getElementById('tela5').style.backgroundImage = grad(.30,.90) + `url(${capa})`;
     document.getElementById('tela6').style.backgroundImage = grad(.30,.92) + `url(${capa})`;
     document.getElementById('tela2').style.backgroundImage = grad(.05,.92) + `url(${guarda})`;
-    const faixas = ['copper-chamado','cronicas-caminho','copper-adah','danbandan-makin','andorinha-mesa','copper-adah'];
-    faixas.forEach(async (f, i) => { audios[i+1].src = await carregarB64('assets/' + f + '.b64.txt' + (i===1 ? '?v=20261227juramento' : ''), 'audio/mpeg'); });
+    const faixas = ['cronicas-abertura','cronicas-caminho','copper-adah','danbandan-makin','andorinha-mesa','copper-adah'];
+    faixas.forEach(async (f, i) => { audios[i+1].src = await carregarB64('assets/' + f + '.b64.txt' + (i===0 ? '?v=20261228abertura' : i===1 ? '?v=20261227juramento' : ''), 'audio/mpeg'); });
     window.vozAdah = await carregarB64('voz/adah-fala1.b64.txt?v=20261227', 'audio/mpeg');
     window.vozMakin = await carregarB64('voz/makin-fala2.b64.txt?v=20261227', 'audio/mpeg');
     window.vozProemio = await carregarB64('voz/adah-proemio.b64.txt?v=20261227', 'audio/mpeg');
