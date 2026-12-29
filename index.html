@@ -37,7 +37,7 @@
   #tela4 { background-image: linear-gradient(rgba(5,8,6,.05) 42%, rgba(5,8,6,.95) 80%); justify-content: flex-end; gap: 10px; }
   #tela6 { background-image: linear-gradient(rgba(5,8,6,.30), rgba(5,8,6,.92) 78%); justify-content: flex-end; gap: 14px; }
   #tela7 { background-image: linear-gradient(rgba(5,8,6,.55), rgba(5,8,6,.96) 70%); justify-content: flex-start; gap: 10px; overflow-y:auto; padding-top:28px; }
-  .faixa { width:min(92vw,520px); text-align:left; background:rgba(10,14,10,.72); color:#f3e9d2; border:1px solid rgba(212,175,55,.45); border-radius:12px; padding:12px 16px; font:inherit; cursor:pointer; }
+  .faixa { width:100%; max-width:520px; box-sizing:border-box; text-align:left; background:rgba(10,14,10,.72); color:#f3e9d2; border:1px solid rgba(212,175,55,.45); border-radius:12px; padding:12px 16px; font:inherit; cursor:pointer; }
   .faixa.tocando { border-color:#d4af37; background:rgba(80,20,20,.75); }
   #tela5 { background-image: linear-gradient(rgba(5,8,6,.30), rgba(5,8,6,.90) 78%); justify-content: flex-end; gap: 16px; }
   #tela3 .assinatura, #tela4 .assinatura { font-size: 15px; } .botao { padding: 14px 26px; min-height: 50px; }
@@ -105,19 +105,19 @@
   <div class="marca">Crônicas da Chuva</div><div class="regua"></div>
   <h2>Trilha Sonora</h2>
   <p>Instrumental. Toca, viajante.</p>
-  <button class="faixa" data-musica="jardim-perdicao">▶ 01=09 · O Jardim da Perdição — Tradição do Sul</button>
-  <button class="faixa" data-musica="porvir">▶ 02=08 · O Porvir — Tradição do Vale</button>
-  <button class="faixa" data-musica="morte-gloriosa">▶ 03=07 · Morte Gloriosa — Tradição da Espada</button>
-  <button class="faixa" data-musica="mar-de-atl">▶ 04=06 · O Mar de Atl — Tradição do Oeste</button>
-  <button class="faixa" data-musica="guardiao-espada">▶ 05=05 · O Guardião da Espada — Tradição da Espada</button>
-  <button class="faixa" data-musica="lobos-morcegos">▶ 07=03 · Lobos e Morcegos — Tradição do Leste</button>
-  <button class="faixa" data-musica="juramento-rei">▶ 11=09 · O Juramento do Rei</button>
-  <button class="faixa" data-musica="por-do-sol-vale">▶ 19=01 · Pôr do Sol no Vale — Tradição do Vale</button>
-  <button class="faixa" data-musica="manha-vale">▶ 20=10 · Manhã no Vale — Tradição do Vale</button>
-  <button class="faixa" data-musica="pomar">▶ 21=09 · O Pomar — Tradição do Vale</button>
-  <button class="faixa" data-musica="tarde-colina">▶ 22=08 · Tarde na Colina — Tradição do Vale</button>
-  <button class="faixa" data-musica="casamento">▶ 23=07 · O Casamento — Tradição do Vale</button>
-  <button class="faixa" data-musica="copper-dawn">▶ Copper Light at Dawn</button>
+  <button class="faixa" data-musica="jardim-perdicao">▶ 1 · O Jardim da Perdição</button>
+  <button class="faixa" data-musica="porvir">▶ 2 · O Porvir</button>
+  <button class="faixa" data-musica="morte-gloriosa">▶ 3 · Morte Gloriosa</button>
+  <button class="faixa" data-musica="mar-de-atl">▶ 4 · O Mar de Atl</button>
+  <button class="faixa" data-musica="guardiao-espada">▶ 5 · O Guardião da Espada</button>
+  <button class="faixa" data-musica="lobos-morcegos">▶ 6 · Lobos e Morcegos</button>
+  <button class="faixa" data-musica="juramento-rei">▶ 7 · O Juramento do Rei</button>
+  <button class="faixa" data-musica="por-do-sol-vale">▶ 8 · Pôr do Sol no Vale</button>
+  <button class="faixa" data-musica="manha-vale">▶ 9 · Manhã no Vale</button>
+  <button class="faixa" data-musica="pomar">▶ 10 · O Pomar</button>
+  <button class="faixa" data-musica="tarde-colina">▶ 11 · Tarde na Colina</button>
+  <button class="faixa" data-musica="casamento">▶ 12 · O Casamento</button>
+  <button class="faixa" data-musica="copper-dawn">▶ 13 · Copper Light at Dawn</button>
   <button class="botao vermelho" data-ir="5">Entrar na história</button>
 </section>
 
@@ -160,7 +160,7 @@
     document.getElementById('tela' + atual).classList.remove('ativa');
     atual = n;
     document.getElementById('tela' + n).classList.add('ativa');
-    if (n > 1) tocar(n);
+    if (n > 1 && n !== 7) tocar(n);
     if (n === 3) vozTimer = setTimeout(() => falar(window.vozAdah, 3), 700);
     if (n === 4) vozTimer = setTimeout(() => falar(window.vozMakin, 4), 700);
     if (n === 6) vozTimer = setTimeout(() => falar(window.vozProemio, 6), 700);
