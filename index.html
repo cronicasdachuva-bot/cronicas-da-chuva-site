@@ -185,7 +185,7 @@
     const a = audios[7];
     if (b.classList.contains('tocando')) { a.pause(); b.classList.remove('tocando'); b.textContent = '▶ ' + b.textContent.slice(2); return; }
     document.querySelectorAll('.faixa.tocando').forEach(x => { x.classList.remove('tocando'); x.textContent = '▶ ' + x.textContent.slice(2); });
-    a.src = 'musicas/' + b.dataset.musica + '.mp3'; a.volume = 1; a.play().catch(() => {});
+    b.textContent = '… ' + b.textContent.slice(2); carregarB64('musicas/' + b.dataset.musica + '.b64.txt', 'audio/mpeg').then(u => { a.src = u; a.volume = 1; a.play().catch(() => {}); if (b.classList.contains('tocando')) b.textContent = '❚❚ ' + b.textContent.slice(2); });
     b.classList.add('tocando'); b.textContent = '❚❚ ' + b.textContent.slice(2);
   });
 
