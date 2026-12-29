@@ -185,9 +185,22 @@
     const a = audios[7];
     if (b.classList.contains('tocando')) { a.pause(); b.classList.remove('tocando'); b.textContent = '▶ ' + b.textContent.slice(2); return; }
     document.querySelectorAll('.faixa.tocando').forEach(x => { x.classList.remove('tocando'); x.textContent = '▶ ' + x.textContent.slice(2); });
-    b.textContent = '… ' + b.textContent.slice(2); carregarB64('musicas/' + b.dataset.musica + '.b64.txt', 'audio/mpeg').then(u => { a.src = u; a.volume = 1; a.play().catch(() => {}); if (b.classList.contains('tocando')) b.textContent = '❚❚ ' + b.textContent.slice(2); });
+    b.textContent = '… ' + b.textContent.slice(2); carregarMusica(b.dataset.musica).then(u => { a.src = u; a.volume = 1; a.play().catch(() => {}); if (b.classList.contains('tocando')) b.textContent = '❚❚ ' + b.textContent.slice(2); });
     b.classList.add('tocando'); b.textContent = '❚❚ ' + b.textContent.slice(2);
   });
+
+
+  async function carregarMusica(slug) {
+    let b64 = '';
+    for (let i = 0; ; i++) {
+      const r = await fetch('musicas/' + slug + '.' + i + '.b64.txt');
+      if (!r.ok) break;
+      b64 += (await r.text()).trim();
+    }
+    const bin = atob(b64); const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+  }
 
   async function carregarB64(caminho, tipo) {
     const r = await fetch(caminho); const b64 = (await r.text()).trim();
